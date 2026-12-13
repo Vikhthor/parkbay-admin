@@ -513,20 +513,28 @@ export function ParkSettings() {
       })
       return
     }
+    let supported_vehicle_types = currentParkData.supported_vehicle_types || ["Car"]
+    if(typeof(supported_vehicle_types) !== 'string'){
+        supported_vehicle_types = JSON.stringify(supported_vehicle_types)
+    }
+    let supported_amenities = currentParkData.amenities || []
+    if(typeof(supported_amenities) !== 'string'){
+        supported_amenities = JSON.stringify(supported_amenities)
+    }
     const reqData = {
       park_name: currentParkData.park_name,
       address: currentParkData.address,
       city: currentParkData.city,
       state: currentParkData.state,
       description: currentParkData.description,
-      amenities: JSON.stringify(currentParkData.amenities || []),
+      amenities: supported_amenities,
       is_active: currentParkData.is_active,
       opening_time: currentParkData.opening_time,
       closing_time: currentParkData.closing_time,
       minimum_reservation_period: currentParkData.minimum_reservation_period || 1,
       maximum_reservation_period: currentParkData.maximum_reservation_period,
       total_capacity: currentParkData.total_capacity || 1,
-      supported_vehicle_types: JSON.stringify(currentParkData.supported_vehicle_types || ["Car"]),
+      supported_vehicle_types: supported_vehicle_types,
       rate: currentParkData.rate,
       unit_type: currentParkData.unit_type.toLowerCase(),
       overstay_penalty_rate: currentParkData.overstay_penalty_rate,
