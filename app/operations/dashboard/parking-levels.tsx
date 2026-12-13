@@ -32,6 +32,7 @@ import {
 } from "@/components/ui/avatar"
 import { Progress } from "@/components/ui/progress"
 import { SparklesIcon } from 'lucide-react'
+import { useSessionStorage } from "@/hooks/use-storage"
 
 
 export function SlotPopover() {
@@ -571,6 +572,7 @@ export function ParkLevel(){
 
 export function SurgeSimulator() {
   const [value, setValue] = useState(0)
+  const [ parkData, setParkData ] = useSessionStorage("park-data", {})
 
   return (
     <Popover>
