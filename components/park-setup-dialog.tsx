@@ -322,14 +322,14 @@ export function SetupSteps({
   const updateParkData = (key: string, value: any)=>{
     if(key == "longitude"){
         setDraggableMarker((prev)=>{
-            return {...prev, "lng": value}
+            return {...prev, "lng": parseFloat(value)}
         })
         const currentLat = parseFloat(latitudeRef.current?.value || "0")
         mapRef.current?.flyTo({ center: [value, currentLat], zoom: 15 });
     }
     if(key == "latitude"){
         setDraggableMarker((prev)=>{
-            return {...prev, "lat": value}
+            return {...prev, "lat": parseFloat(value)}
         })
         const currentLng = parseFloat(longitudeRef.current?.value || "0")
         mapRef.current?.flyTo({ center: [currentLng, value], zoom: 15 });
@@ -534,7 +534,7 @@ export function SetupSteps({
                             </FieldSet>
                             <FieldSeparator/>
                         </div>
-                        
+
                         <div className="gap-2 mx-3">
                             <FieldSet>
                                 <FieldLegend>Park Timing</FieldLegend>
