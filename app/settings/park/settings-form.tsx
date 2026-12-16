@@ -401,14 +401,14 @@ export function ParkSettings() {
   const updateParkData = (key: string, value: any)=>{
     if(key == "longitude"){
         setDraggableMarker((prev)=>{
-            return {...prev, "lng": parseFloat(value)}
+            return {...prev, "lng": parseFloat(value || 0)}
         })
         const currentLat = parseFloat(latitudeRef.current?.value || "0")
         mapRef.current?.flyTo({ center: [value, currentLat], zoom: 15 });
     }
     if(key == "latitude"){
         setDraggableMarker((prev)=>{
-            return {...prev, "lat": parseFloat(value)}
+            return {...prev, "lat": parseFloat(value || 0)}
         })
         const currentLng = parseFloat(longitudeRef.current?.value || "0")
         mapRef.current?.flyTo({ center: [currentLng, value], zoom: 15 });
