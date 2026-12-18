@@ -497,7 +497,7 @@ export function SignUpStepprForm() {
                                     type="text" 
                                     ref={addressRef}
                                     placeholder="123 Main St" 
-                                    onChange={(e)=>{updateFormData('address_line_1', e.target.value)}}
+                                    onChange={(e)=>{updateFormData('address', e.target.value)}}
                                     required
                                 />
                                 </Field>

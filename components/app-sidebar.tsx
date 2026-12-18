@@ -222,11 +222,6 @@ export function AppSidebar({ userType = "system", ...props }: AppSidebarProps) {
   //   }
   // })
 
-  const teams = [{
-    name: "Lagos City Park",
-    logo: GalleryVerticalEnd
-  }]
-
   const sessionUser = {
     id: "test_user",
     full_name: "John Doe",
@@ -237,7 +232,7 @@ export function AppSidebar({ userType = "system", ...props }: AppSidebarProps) {
   return (
     <Sidebar collapsible="icon" {...props}>
       <SidebarHeader>
-        <ParkSwitcher teams={teams} />
+        <ParkSwitcher/>
       </SidebarHeader>
       <SidebarContent>
         <NavMain items={navData} />
